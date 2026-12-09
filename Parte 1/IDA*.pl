@@ -13,3 +13,9 @@ dfs_ida(S,[Azione|ListaAzioni],Visitati,G,Soglia):-
     costo(Azione,C),
     GNuovo is G + C,
     dfs_ida(SNuovo,ListaAzioni,[S|Visitati],GNuovo,Soglia).
+
+% tagliato(Stato, Visitati, G, Soglia, F)
+tagliato(S,_,G,Soglia,F)
+    euristica(S,H),
+    F is G + H,
+    F > Soglia.
