@@ -7,6 +7,7 @@ a_star(Soluzione):-
 %casobase
 ricerca_astar([[_, _, S, AzToS]|_], _, AzToS) :- finale(S), !.
 
+%scarto dei duplicati che sono gia chiusi
 ricerca_astar([[_, _, S, _]|Tail], Visitati, Soluzione) :-
     member(S, Visitati), !,
     ricerca_astar(Tail, Visitati, Soluzione).
