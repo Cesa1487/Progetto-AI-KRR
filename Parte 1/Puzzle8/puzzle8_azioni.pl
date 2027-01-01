@@ -53,8 +53,14 @@ trasforma(destra,Stato,NuovoStato):-
 trasforma(sinistra,Stato,NuovoStato):-
     nth1(I,Stato,0),
     casella(I,Riga,Colonna),
-    ColonnaSinistra is Colonna+1,
+    ColonnaSinistra is Colonna-1,
     casella(J,Riga,ColonnaSinistra),
     nth1(J,Stato,Tessera),
     sostituisci(Stato,I,Tessera,Temp),
     sostituisci(Temp,J,0,NuovoStato).
+
+% costo(Azione, Costo)
+costo(su, 1).
+costo(giu, 1).
+costo(destra, 1).
+costo(sinistra, 1).
